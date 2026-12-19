@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2f57d8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Todo" />
+  <title>Personal — todo.md</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Task navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name" id="docTitle">Personal</span>
+          <button type="button" class="sync-badge" id="syncBadge" title="Sync status / GitHub settings">
+            <span class="sync-dot"></span>
+            <span id="syncLabel">connecting…</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-group">
+        <div class="nav-label">Views</div>
+        <button class="nav-item active" data-view="all">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+          </span>
+          <span class="nav-text">All Active</span>
+          <span class="nav-count" data-count="all">0</span>
+        </button>
+        <button class="nav-item" data-view="today">
+          <span class="nav-icon accent-amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span class="nav-text">Today</span>
+          <span class="nav-count" data-count="today">0</span>
+        </button>
+        <button class="nav-item" data-view="upcoming">
+          <span class="nav-icon accent-blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+          </span>
+          <span class="nav-text">Upcoming</span>
+          <span class="nav-count" data-count="upcoming">0</span>
+        </button>
+        <button class="nav-item" data-view="done">
+          <span class="nav-icon accent-green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.3 2.3 4.8-5.1"/></svg>
+          </span>
+          <span class="nav-text">Completed</span>
+          <span class="nav-count" data-count="done">0</span>
+        </button>
+      </nav>
+
+      <div class="nav-group">
+        <div class="nav-label-row">
+          <span class="nav-label">Lists</span>
+          <button class="icon-mini" id="addSectionBtn" title="New section" aria-label="New section">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+        <div id="sectionNav" class="nav-list"></div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Tags</div>
+        <div id="tagNav" class="tag-cloud"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="footer-btn" id="toggleMarkdownBtn" title="View or edit raw todo.md (M)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8M8 17h5"/></svg>
+          <span>todo.md</span>
+        </button>
+        <button class="footer-btn icon-only" id="githubSettingsBtn" title="GitHub sync settings" aria-label="GitHub sync settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </button>
+        <button class="footer-btn icon-only" id="themeToggleBtn" title="Toggle theme (D)" aria-label="Toggle theme">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main">
+      <!-- Connect GitHub Banner (shown only on hosted static URL before connecting) -->
+      <div class="connect-banner" id="connectBanner" hidden>
+        <div class="connect-banner-text">
+          <strong>Connect your private GitHub repo</strong>
+          <span>Sync tasks directly with <code>todo.md</code> on GitHub. Your token stays only on this device.</span>
+        </div>
+        <button type="button" class="btn-primary" id="bannerConnectBtn">Connect GitHub</button>
+      </div>
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div>
+            <h1 class="view-title" id="viewTitle">All Active</h1>
+            <p class="view-subtitle" id="viewSubtitle"></p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="sync-refresh-btn" id="refreshBtn" title="Refresh from GitHub" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          </button>
+
+          <div class="progress-pill" id="progressPill" title="Task completion progress">
+            <svg class="ring" viewBox="0 0 36 36">
+              <circle class="ring-track" cx="18" cy="18" r="14"></circle>
+              <circle class="ring-fill" id="progressRing" cx="18" cy="18" r="14" stroke-dasharray="87.96" stroke-dashoffset="87.96"></circle>
+            </svg>
+            <span id="progressText">0 / 0</span>
+          </div>
+
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="search" id="searchInput" placeholder="Search tasks… (/)" autocomplete="off" />
+          </div>
+        </div>
+      </header>
+
+      <!-- Filter Strip -->
+      <div class="filter-strip">
+        <div class="priority-filters" role="group" aria-label="Priority filter">
+          <button class="pill active" data-prio="all">All</button>
+          <button class="pill" data-prio="high"><span class="dot dot-high"></span>High</button>
+          <button class="pill" data-prio="med"><span class="dot dot-med"></span>Med</button>
+          <button class="pill" data-prio="low"><span class="dot dot-low"></span>Low</button>
+        </div>
+        <div class="active-filters" id="activeFilters"></div>
+      </div>
+
+      <!-- Quick Add Composer -->
+      <form class="composer" id="composerForm" autocomplete="off">
+        <div class="composer-main">
+          <span class="composer-plus" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+          <input
+            type="text"
+            id="composerInput"
+            placeholder="Add a task… try #xmas !high @tomorrow"
+            aria-label="New task title"
+          />
+          <button type="submit" class="btn-primary">Add</button>
+        </div>
+        <div class="composer-controls">
+          <label class="control-chip">
+            <span>List</span>
+            <select id="composerSection" aria-label="Target section"></select>
+          </label>
+          <label class="control-chip">
+            <span>Priority</span>
+            <select id="composerPriority" aria-label="Priority">
+              <option value="">None</option>
+              <option value="high">High</option>
+              <option value="med">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </label>
+          <label class="control-chip">
+            <span>Due</span>
+            <input type="date" id="composerDue" aria-label="Due date" />
+          </label>
+          <div class="composer-preview" id="composerPreview"></div>
+        </div>
+      </form>
+
+      <!-- Task Sections Container -->
+      <div class="board" id="board"></div>
+    </main>
+
+    <!-- Raw Markdown Slide-Over Drawer -->
+    <aside class="md-drawer" id="mdDrawer" aria-hidden="true">
+      <div class="md-drawer-header">
+        <div>
+          <h2>todo.md</h2>
+          <span class="md-drawer-sub">Plain-text source of truth</span>
+        </div>
+        <div class="md-drawer-actions">
+          <button class="btn-secondary" id="copyMdBtn">Copy</button>
+          <button class="btn-primary" id="saveMdBtn">Save</button>
+          <button class="icon-mini" id="closeMdBtn" aria-label="Close drawer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <textarea id="mdEditor" spellcheck="false" aria-label="Raw todo.md editor"></textarea>
+      <div class="md-drawer-footer">
+        <span>Syntax: <code>- [ ] Task #tag !high @2026-12-25</code> &middot; Notes: indent 2 spaces</span>
+        <span>Ctrl+S to save</span>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="toastAction" class="toast-action" hidden>Undo</button>
+  </div>
+
+  <!-- New Section Modal -->
+  <dialog class="modal" id="sectionModal">
+    <form method="dialog" id="sectionModalForm">
+      <h3>New List</h3>
+      <p>Creates a new <code>## Section</code> heading in <code>todo.md</code>.</p>
+      <input type="text" id="newSectionName" placeholder="e.g. Errands, House, Work…" required />
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="cancelSectionModal">Cancel</button>
+        <button type="submit" class="btn-primary">Create List</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- GitHub Sync Settings Modal -->
+  <dialog class="modal modal-wide" id="githubModal">
+    <form method="dialog" id="githubModalForm">
+      <h3>GitHub Sync</h3>
+      <p>Syncs directly with your private <code>todo.md</code> via GitHub's API. Use a fine-grained token with <strong>Contents: Read &amp; Write</strong> on that repo only. Stored strictly in this browser's local storage.</p>
+
+      <div class="modal-grid">
+        <label class="modal-field">
+          <span>Owner</span>
+          <input type="text" id="ghOwner" placeholder="username" autocomplete="off" required />
+        </label>
+        <label class="modal-field">
+          <span>Repository</span>
+          <input type="text" id="ghRepo" placeholder="personal" autocomplete="off" required />
+        </label>
+      </div>
+
+      <div class="modal-grid">
+        <label class="modal-field">
+          <span>Branch</span>
+          <input type="text" id="ghBranch" value="main" autocomplete="off" required />
+        </label>
+        <label class="modal-field">
+          <span>File path</span>
+          <input type="text" id="ghPath" value="todo.md" autocomplete="off" required />
+        </label>
+      </div>
+
+      <label class="modal-field">
+        <span>Fine-grained GitHub Token</span>
+        <input type="password" id="ghToken" placeholder="github_pat_…" autocomplete="off" required />
+      </label>
+
+      <div class="modal-error" id="ghError" hidden></div>
+
+      <div class="modal-actions modal-actions-split">
+        <button type="button" class="btn-danger" id="disconnectGhBtn" hidden>Disconnect</button>
+        <div class="modal-actions-right">
+          <button type="button" class="btn-secondary" id="cancelGhModal">Cancel</button>
+          <button type="submit" class="btn-primary" id="saveGhBtn">Connect &amp; Sync</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

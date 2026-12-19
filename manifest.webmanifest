@@ -1,0 +1,17 @@
+{
+  "name": "Personal Tasks",
+  "short_name": "Todo",
+  "description": "Personal task list synced directly with todo.md on GitHub.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#141413",
+  "theme_color": "#2f57d8",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
